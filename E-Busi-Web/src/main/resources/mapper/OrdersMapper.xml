@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atzsh.ebusiweb.mapper.OrdersMapper">
+
+    <resultMap id="OrderResultMap" type="com.atzsh.ebusiweb.entity.Orders">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="orderDate" column="order_date"/>
+        <result property="totalAmount" column="total_amount"/>
+        <result property="status" column="status"/>
+        <result property="username" column="username"/>
+        <collection property="orderItems" ofType="com.atzsh.ebusiweb.entity.OrderItem"
+                    column="id" select="findOrderItemsByOrderId"/>
+    </resultMap>
+
+    <select id="findAllOrders" resultMap="OrderResultMap">
+        SELECT o.*, u.username
+        FROM `orders` o
+        LEFT JOIN `user` u ON o.user_id = u.id
+        <where>
+            <if test="userId != null">
+                o.user_id = #{userId}
+            </if>
+        </where>
+        ORDER BY o.order_date DESC
+    </select>
+    
+    <select id="findById" resultMap="OrderResultMap">
+        SELECT o.*, u.username
+        FROM `orders` o
+        LEFT JOIN `user` u ON o.user_id = u.id
+        WHERE o.id = #{id}
+    </select>
+    
+    <select id="findOrderItemsByOrderId" resultType="com.atzsh.ebusiweb.entity.OrderItem">
+        SELECT oi.*, g.goodsname, g.image
+        FROM `order_item` oi
+        LEFT JOIN `goods` g ON oi.goods_id = g.id
+        WHERE oi.order_id = #{orderId}
+    </select>
+    
+    <insert id="createOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `orders` (user_id, total_amount, status)
+        VALUES (#{userId}, #{totalAmount}, #{status})
+    </insert>
+    
+    <insert id="createOrderItem">
+        INSERT INTO `order_item` (order_id, goods_id, quantity, price)
+        VALUES (#{orderId}, #{goodsId}, #{quantity}, #{price})
+    </insert>
+    
+    <update id="updateStatus">
+        UPDATE `orders` SET status = #{status} WHERE id = #{id}
+    </update>
+
+</mapper>

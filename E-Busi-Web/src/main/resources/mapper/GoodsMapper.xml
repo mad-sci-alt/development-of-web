@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atzsh.ebusiweb.mapper.GoodsMapper">
+
+    <select id="findGoods" resultType="com.atzsh.ebusiweb.entity.Goods">
+        SELECT g.*, t.typename 
+        FROM goods g 
+        LEFT JOIN goods_type t ON g.type_id = t.id
+        <where>
+            <if test="goodsname != null and goodsname != ''">
+                g.goodsname LIKE CONCAT('%', #{goodsname}, '%')
+            </if>
+        </where>
+    </select>
+    
+    <select id="findById" resultType="com.atzsh.ebusiweb.entity.Goods">
+        SELECT g.*, t.typename 
+        FROM goods g 
+        LEFT JOIN goods_type t ON g.type_id = t.id
+        WHERE g.id = #{id}
+    </select>
+    
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO goods (goodsname, price, image, description, type_id, store_count)
+        VALUES (#{goodsname}, #{price}, #{image}, #{description}, #{typeId}, #{storeCount})
+    </insert>
+    
+    <update id="update">
+        UPDATE goods
+        SET goodsname = #{goodsname},
+            price = #{price},
+            image = #{image},
+            description = #{description},
+            type_id = #{typeId},
+            store_count = #{storeCount}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete">
+        DELETE FROM goods WHERE id = #{id}
+    </delete>
+
+</mapper>
