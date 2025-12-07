@@ -12,3 +12,7 @@
 
 ​		Bootstrap 5 (前端UI)的
 
+#### 项目快速部署指南
+
+- localhost:8080 进入用户主页页面
+- localhost:8080/admin/login 登入后台系统
