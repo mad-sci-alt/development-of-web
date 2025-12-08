@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>错误提示</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link th:href="@{/css/apple-style.css}" rel="stylesheet">
+</head>
+<body>
+    <nav class="apple-navbar">
+        <div class="navbar-container">
+            <a class="navbar-brand" href="/">E-Shop</a>
+            <ul class="nav-links">
+                <li><a class="nav-link" href="/">首页</a></li>
+            </ul>
+            <div class="nav-actions">
+                <th:block th:if="${session.user}">
+                    <a th:href="@{/cart}" class="apple-button apple-button-outline" style="font-size: 12px; padding: 6px 12px;">购物车</a>
+                    <a th:href="@{/order/myOrders}" class="apple-button apple-button-outline" style="font-size: 12px; padding: 6px 12px;">我的订单</a>
+                    <a th:href="@{/logout}" class="apple-button apple-button-outline" style="font-size: 12px; padding: 6px 12px;">退出</a>
+                </th:block>
+                <th:block th:unless="${session.user}">
+                    <a th:href="@{/login}" class="apple-button" style="font-size: 12px; padding: 6px 12px;">登录</a>
+                </th:block>
+            </div>
+        </div>
+    </nav>
+
+    <div class="apple-section apple-fade-in">
+        <div class="apple-container" style="max-width: 600px;">
+            <div class="apple-empty-state" style="padding: 80px 20px;">
+                <div style="font-size: 64px; margin-bottom: 24px;">⚠️</div>
+                <h3 style="font-size: 32px; font-weight: 600; color: #1d1d1f; margin-bottom: 16px; letter-spacing: -0.02em;">操作失败</h3>
+                <p style="font-size: 17px; color: #86868b; margin-bottom: 32px; line-height: 1.5;" th:text="${msg ?: '抱歉，操作过程中出现了错误。'}"></p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <a href="/" class="apple-button">返回首页</a>
+                    <a th:href="@{/cart}" class="apple-button apple-button-secondary" th:if="${session.user}">返回购物车</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="apple-footer">
+        <div class="apple-footer-content">
+            <p>Copyright © 2025 E-Busi-Web. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+

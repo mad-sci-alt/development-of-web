@@ -53,7 +53,12 @@ public class UserOrderController {
         }
         order.setOrderItems(orderItems);
         
-        orderService.createOrder(order);
+        try {
+            orderService.createOrder(order);
+        } catch (RuntimeException e) {
+            model.addAttribute("msg", e.getMessage());
+            return "error";
+        }
         
         // Clear Cart
         cart.clear();

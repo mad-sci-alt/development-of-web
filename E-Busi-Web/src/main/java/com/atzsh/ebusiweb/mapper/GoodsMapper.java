@@ -15,6 +15,8 @@ public interface GoodsMapper {
     int insert(Goods goods);
     
     int update(Goods goods);
+
+    int decreaseStock(@Param("id") Integer id, @Param("quantity") Integer quantity);
     
     int delete(Integer id);
 }

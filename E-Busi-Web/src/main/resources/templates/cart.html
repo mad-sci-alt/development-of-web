@@ -25,6 +25,10 @@
         <div class="apple-container">
             <h2 class="apple-section-title" style="text-align: left; margin-bottom: 32px;">购物车</h2>
             
+            <div th:if="${msg}" class="apple-alert apple-alert-danger">
+                <span th:text="${msg}"></span>
+            </div>
+            
             <div th:if="${cart.items.empty}" class="apple-empty-state">
                 <h3>购物车是空的</h3>
                 <p>快去选购心仪的商品吧！</p>

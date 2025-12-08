@@ -35,6 +35,12 @@
             store_count = #{storeCount}
         WHERE id = #{id}
     </update>
+
+    <update id="decreaseStock">
+        UPDATE goods
+        SET store_count = store_count - #{quantity}
+        WHERE id = #{id} AND store_count >= #{quantity}
+    </update>
     
     <delete id="delete">
         DELETE FROM goods WHERE id = #{id}

@@ -2,6 +2,7 @@ package com.atzsh.ebusiweb.service.impl;
 
 import com.atzsh.ebusiweb.entity.OrderItem;
 import com.atzsh.ebusiweb.entity.Orders;
+import com.atzsh.ebusiweb.mapper.GoodsMapper;
 import com.atzsh.ebusiweb.mapper.OrdersMapper;
 import com.atzsh.ebusiweb.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired
     private OrdersMapper ordersMapper;
+
+    @Autowired
+    private GoodsMapper goodsMapper;
 
     @Override
     public List<Orders> findAllOrders(Integer userId) {
@@ -37,6 +41,12 @@ public class OrderServiceImpl implements OrderService {
             for (OrderItem item : order.getOrderItems()) {
                 item.setOrderId(order.getId());
                 ordersMapper.createOrderItem(item);
+                
+                // 3. Decrease Stock
+                int updateRows = goodsMapper.decreaseStock(item.getGoodsId(), item.getQuantity());
+                if (updateRows <= 0) {
+                    throw new RuntimeException("库存不足，商品ID: " + item.getGoodsId());
+                }
             }
         }
         return result;
