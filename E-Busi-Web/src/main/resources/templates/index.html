@@ -3,84 +3,67 @@
 <head>
     <title>E-Commerce Home</title>
     <meta charset="UTF-8">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .goods-card {
-            transition: transform 0.2s;
-        }
-        .goods-card:hover {
-            transform: scale(1.02);
-        }
-        .goods-img {
-            height: 200px;
-            object-fit: cover;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link th:href="@{/css/apple-style.css}" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
+    <nav class="apple-navbar">
+        <div class="navbar-container">
             <a class="navbar-brand" href="/">E-Shop</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="/">Home</a>
-                    </li>
-                </ul>
-                <form class="d-flex me-3" th:action="@{/}" method="get">
-                    <input class="form-control me-2" type="search" placeholder="Search" name="goodsname">
-                    <button class="btn btn-outline-light" type="submit">Search</button>
+            <ul class="nav-links">
+                <li><a class="nav-link active" href="/">首页</a></li>
+            </ul>
+            <div class="nav-actions">
+                <form class="apple-search" th:action="@{/}" method="get">
+                    <input type="search" placeholder="搜索商品" name="goodsname" autocomplete="off">
+                    <button type="submit">搜索</button>
                 </form>
-                <div class="d-flex">
-                    <th:block th:if="${session.user}">
-                        <a th:href="@{/cart}" class="btn btn-light me-2">Cart</a>
-                        <a th:href="@{/order/myOrders}" class="btn btn-light me-2">My Orders</a>
-                        <span class="navbar-text text-white me-2" th:text="'Welcome, ' + ${session.user.username}"></span>
-                        <a th:href="@{/logout}" class="btn btn-outline-light">Logout</a>
-                    </th:block>
-                    <th:block th:unless="${session.user}">
-                        <a th:href="@{/login}" class="btn btn-light">Login</a>
-                    </th:block>
-                </div>
+                <th:block th:if="${session.user}">
+                    <a th:href="@{/cart}" class="apple-button apple-button-outline" style="font-size: 12px; padding: 6px 12px;">购物车</a>
+                    <a th:href="@{/order/myOrders}" class="apple-button apple-button-outline" style="font-size: 12px; padding: 6px 12px;">我的订单</a>
+                    <span style="font-size: 12px; color: #1d1d1f; margin: 0 8px;" th:text="'欢迎, ' + ${session.user.username}"></span>
+                    <a th:href="@{/logout}" class="apple-button apple-button-outline" style="font-size: 12px; padding: 6px 12px;">退出</a>
+                </th:block>
+                <th:block th:unless="${session.user}">
+                    <a th:href="@{/login}" class="apple-button" style="font-size: 12px; padding: 6px 12px;">登录</a>
+                </th:block>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-4">
-        <div class="row">
-            <div class="col-md-3 mb-4" th:each="goods : ${goodsList}">
-                <div class="card h-100 goods-card">
-                    <img th:if="${goods.image}" th:src="@{${goods.image}}" class="card-img-top goods-img" alt="Goods Image">
-                    <img th:unless="${goods.image}" src="https://via.placeholder.com/200" class="card-img-top goods-img" alt="Placeholder">
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title" th:text="${goods.goodsname}"></h5>
-                        <p class="card-text text-muted" th:text="${goods.typename}"></p>
-                        <p class="card-text" th:text="${goods.description}"></p>
-                        <h6 class="card-subtitle mb-2 text-primary fw-bold" th:text="'$' + ${goods.price}"></h6>
-                        <div class="mt-auto">
+    <div class="apple-section apple-fade-in">
+        <div class="apple-container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; margin-top: 40px;">
+                <div th:each="goods : ${goodsList}" class="goods-card-apple">
+                    <img th:if="${goods.image}" th:src="@{${goods.image}}" class="goods-image" alt="Goods Image">
+                    <img th:unless="${goods.image}" src="https://via.placeholder.com/280" class="goods-image" alt="Placeholder">
+                    <div class="goods-content">
+                        <h3 class="goods-title" th:text="${goods.goodsname}"></h3>
+                        <div class="goods-type" th:text="${goods.typename}"></div>
+                        <p class="goods-description" th:text="${goods.description}"></p>
+                        <div class="goods-price" th:text="'¥' + ${goods.price}"></div>
+                        <div>
                             <th:block th:if="${session.user}">
-                                <a th:href="@{/cart/add/{id}(id=${goods.id})}" class="btn btn-primary w-100">Add to Cart</a>
+                                <a th:href="@{/cart/add/{id}(id=${goods.id})}" class="apple-button" style="width: 100%; text-align: center;">加入购物车</a>
                             </th:block>
                             <th:block th:unless="${session.user}">
-                                <a th:href="@{/login}" class="btn btn-outline-primary w-100">Login to Buy</a>
+                                <a th:href="@{/login}" class="apple-button apple-button-secondary" style="width: 100%; text-align: center;">登录购买</a>
                             </th:block>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-12 text-center" th:if="${#lists.isEmpty(goodsList)}">
-                <h3>No goods found.</h3>
+            <div class="apple-empty-state" th:if="${#lists.isEmpty(goodsList)}">
+                <h3>暂无商品</h3>
+                <p>抱歉，没有找到相关商品。</p>
             </div>
         </div>
     </div>
 
-    <footer class="bg-light text-center text-lg-start mt-5">
-        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
-            ? 2025 Copyright: E-Busi-Web
+    <footer class="apple-footer">
+        <div class="apple-footer-content">
+            <p>Copyright © 2025 E-Busi-Web. All rights reserved.</p>
         </div>
     </footer>
 </body>

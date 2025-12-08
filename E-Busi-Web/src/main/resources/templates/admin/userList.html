@@ -1,70 +1,63 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Manage Users</title>
+    <title>用户管理</title>
     <meta charset="UTF-8">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link th:href="@{/css/apple-style.css}" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Admin Panel</a>
-            <div class="collapse navbar-collapse">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/admin/selectGoods}">Goods</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/admin/selectGoodsType}">Goods Types</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" th:href="@{/admin/userList}">Users</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/admin/orderList}">Orders</a>
-                    </li>
-                </ul>
-                <div class="d-flex">
-                    <a th:href="@{/admin/logout}" class="btn btn-outline-light">Logout</a>
-                </div>
+    <nav class="apple-admin-navbar">
+        <div class="navbar-container">
+            <a class="navbar-brand" href="#">管理后台</a>
+            <ul class="nav-links">
+                <li><a class="nav-link" th:href="@{/admin/selectGoods}">商品管理</a></li>
+                <li><a class="nav-link" th:href="@{/admin/selectGoodsType}">分类管理</a></li>
+                <li><a class="nav-link active" th:href="@{/admin/userList}">用户管理</a></li>
+                <li><a class="nav-link" th:href="@{/admin/orderList}">订单管理</a></li>
+            </ul>
+            <div>
+                <a th:href="@{/admin/logout}" class="apple-button apple-button-outline" style="font-size: 12px; padding: 6px 12px; color: #ffffff; border-color: rgba(255, 255, 255, 0.3);">退出</a>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-4">
-        <h2>Manage Users</h2>
-        
-        <div class="row mb-3">
-            <div class="col-md-6">
-                <form th:action="@{/admin/userList}" method="get" class="d-flex">
-                    <input class="form-control me-2" type="search" placeholder="Search username" name="username">
-                    <button class="btn btn-outline-success" type="submit">Search</button>
+    <div class="apple-section apple-fade-in">
+        <div class="apple-container">
+            <h2 class="apple-section-title" style="text-align: left; margin-bottom: 32px;">用户管理</h2>
+            
+            <div style="margin-bottom: 24px;">
+                <form th:action="@{/admin/userList}" method="get" style="display: flex; gap: 12px; max-width: 500px;">
+                    <input class="apple-form-input" type="search" placeholder="搜索用户名" name="username" style="flex: 1;">
+                    <button class="apple-button" type="submit">搜索</button>
                 </form>
             </div>
-        </div>
 
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Username</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="user : ${userList}">
-                    <td th:text="${user.id}"></td>
-                    <td th:text="${user.username}"></td>
-                    <td th:text="${user.email}"></td>
-                    <td th:text="${user.phone}"></td>
-                    <td>
-                        <a th:href="@{/admin/deleteUser/{id}(id=${user.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+            <div class="apple-card">
+                <table class="apple-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>用户名</th>
+                            <th>邮箱</th>
+                            <th>电话</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${userList}">
+                            <td th:text="${user.id}"></td>
+                            <td th:text="${user.username}"></td>
+                            <td th:text="${user.email ?: '未设置'}"></td>
+                            <td th:text="${user.phone ?: '未设置'}"></td>
+                            <td>
+                                <a th:href="@{/admin/deleteUser/{id}(id=${user.id})}" class="apple-button apple-btn-sm apple-btn-danger" onclick="return confirm('确定要删除这个用户吗？')">删除</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </body>
 </html>

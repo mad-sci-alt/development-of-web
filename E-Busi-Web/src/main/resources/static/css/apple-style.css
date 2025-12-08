@@ -1,0 +1,589 @@
+/* Apple风格设计系统 */
+
+/* 字体系统 - 使用Apple风格字体栈 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.47059;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    color: #1d1d1f;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 导航栏样式 - Apple风格 */
+.apple-navbar {
+    background-color: rgba(251, 251, 253, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0;
+    height: 44px;
+}
+
+.apple-navbar .navbar-container {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.apple-navbar .navbar-brand {
+    font-size: 21px;
+    font-weight: 600;
+    color: #1d1d1f;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: opacity 0.3s ease;
+}
+
+.apple-navbar .navbar-brand:hover {
+    opacity: 0.8;
+}
+
+.apple-navbar .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.apple-navbar .nav-links li {
+    margin: 0;
+}
+
+.apple-navbar .nav-link {
+    color: #1d1d1f;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 0 10px;
+    transition: opacity 0.3s ease;
+    display: inline-block;
+}
+
+.apple-navbar .nav-link:hover {
+    opacity: 0.7;
+}
+
+.apple-navbar .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 搜索框样式 */
+.apple-search {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    padding: 4px 12px;
+    transition: all 0.3s ease;
+    max-width: 300px;
+}
+
+.apple-search:focus-within {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+.apple-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    padding: 4px 8px;
+    width: 200px;
+    color: #1d1d1f;
+}
+
+.apple-search button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #1d1d1f;
+    font-size: 14px;
+    padding: 0;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.apple-search button:hover {
+    opacity: 1;
+}
+
+/* 按钮样式 - Apple风格 */
+.apple-button {
+    background: #0071e3;
+    color: #ffffff;
+    border: none;
+    border-radius: 22px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    letter-spacing: -0.01em;
+}
+
+.apple-button:hover {
+    background: #0077ed;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+}
+
+.apple-button:active {
+    transform: translateY(0);
+}
+
+.apple-button-secondary {
+    background: transparent;
+    color: #0071e3;
+    border: 1px solid #0071e3;
+}
+
+.apple-button-secondary:hover {
+    background: #0071e3;
+    color: #ffffff;
+}
+
+.apple-button-outline {
+    background: transparent;
+    color: #1d1d1f;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.apple-button-outline:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* 卡片样式 */
+.apple-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.apple-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 商品卡片 */
+.goods-card-apple {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.goods-card-apple:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.goods-card-apple .goods-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background: #f5f5f7;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.goods-card-apple:hover .goods-image {
+    transform: scale(1.05);
+}
+
+.goods-card-apple .goods-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.goods-card-apple .goods-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+.goods-card-apple .goods-type {
+    font-size: 14px;
+    color: #86868b;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.goods-card-apple .goods-description {
+    font-size: 14px;
+    color: #86868b;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.goods-card-apple .goods-price {
+    font-size: 21px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+}
+
+/* 表单样式 */
+.apple-form {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.apple-form-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.apple-form-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1d1d1f;
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: -0.02em;
+}
+
+.apple-form-group {
+    margin-bottom: 24px;
+}
+
+.apple-form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+.apple-form-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 17px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1d1d1f;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.apple-form-input:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.apple-form-input::placeholder {
+    color: #86868b;
+}
+
+/* 表格样式 */
+.apple-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.apple-table thead {
+    background: #f5f5f7;
+}
+
+.apple-table th {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d1d1f;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.apple-table td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #1d1d1f;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.apple-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.apple-table tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+/* 容器样式 */
+.apple-container {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+.apple-section {
+    padding: 60px 0;
+}
+
+.apple-section-title {
+    font-size: 40px;
+    font-weight: 600;
+    color: #1d1d1f;
+    text-align: center;
+    margin-bottom: 48px;
+    letter-spacing: -0.02em;
+}
+
+/* 徽章样式 */
+.apple-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.apple-badge-warning {
+    background: #fff4e6;
+    color: #d97706;
+}
+
+.apple-badge-success {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.apple-badge-info {
+    background: #dbeafe;
+    color: #0284c7;
+}
+
+/* 警告框样式 */
+.apple-alert {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    border: 1px solid;
+}
+
+.apple-alert-success {
+    background: #d1fae5;
+    color: #059669;
+    border-color: #a7f3d0;
+}
+
+.apple-alert-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.apple-alert-info {
+    background: #dbeafe;
+    color: #0284c7;
+    border-color: #bfdbfe;
+}
+
+/* 页脚样式 */
+.apple-footer {
+    background: #f5f5f7;
+    padding: 40px 0;
+    margin-top: 80px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.apple-footer-content {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 22px;
+    text-align: center;
+    color: #86868b;
+    font-size: 12px;
+}
+
+/* 空状态 */
+.apple-empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #86868b;
+}
+
+.apple-empty-state h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 12px;
+}
+
+.apple-empty-state p {
+    font-size: 17px;
+    margin-bottom: 24px;
+}
+
+/* 链接样式 */
+.apple-link {
+    color: #0071e3;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.apple-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .apple-navbar .nav-links {
+        display: none;
+    }
+    
+    .apple-section-title {
+        font-size: 32px;
+    }
+    
+    .goods-card-apple .goods-image {
+        height: 200px;
+    }
+    
+    .apple-form-card {
+        padding: 32px 24px;
+    }
+    
+    .apple-container {
+        padding: 0 16px;
+    }
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.apple-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* 后台管理样式 */
+.apple-admin-navbar {
+    background-color: #1d1d1f;
+    color: #ffffff;
+    padding: 0;
+    height: 44px;
+}
+
+.apple-admin-navbar .navbar-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.apple-admin-navbar .navbar-brand {
+    font-size: 21px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+.apple-admin-navbar .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.apple-admin-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 0 16px;
+    transition: color 0.3s ease;
+}
+
+.apple-admin-navbar .nav-link:hover,
+.apple-admin-navbar .nav-link.active {
+    color: #ffffff;
+}
+
+/* 工具按钮 */
+.apple-btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 16px;
+}
+
+.apple-btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.apple-btn-danger:hover {
+    background: #b91c1c;
+}
+
+.apple-btn-warning {
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+.apple-btn-warning:hover {
+    background: #d97706;
+}
+
