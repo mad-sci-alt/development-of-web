@@ -11,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -44,6 +45,22 @@ public class IndexController {
         } else {
             model.addAttribute("msg", "Invalid username or password");
             return "login";
+        }
+    }
+
+    @GetMapping("/register")
+    public String registerPage() {
+        return "register";
+    }
+
+    @PostMapping("/register")
+    public String register(User user, Model model, RedirectAttributes redirectAttributes) {
+        if (userService.register(user)) {
+            redirectAttributes.addFlashAttribute("success", "Registration successful! Please login.");
+            return "redirect:/login";
+        } else {
+            model.addAttribute("msg", "Username already exists.");
+            return "register";
         }
     }
 

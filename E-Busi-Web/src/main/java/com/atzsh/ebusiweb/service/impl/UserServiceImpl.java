@@ -20,6 +20,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public boolean register(User user) {
+        if (userMapper.findByUsername(user.getUsername()) != null) {
+            return false;
+        }
+        return userMapper.insert(user) > 0;
+    }
+
+    @Override
     public List<User> searchUsers(String username) {
         return userMapper.searchUsers(username);
     }
