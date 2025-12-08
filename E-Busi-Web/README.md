@@ -20,11 +20,15 @@
 
 
 后台首页
+<img width="2560" height="902" alt="后台管理登入首页" src="https://github.com/user-attachments/assets/92c07e17-0664-4dcf-8bad-6179c7daf21f" />
 
-![后台管理登入首页](D:\ssm课设制作\实验一\后台管理登入首页.png)
+
+
+
 
 
 
 用户首页
+<img width="2557" height="1304" alt="用户登入" src="https://github.com/user-attachments/assets/5a1b7674-24ff-4512-873f-8dbcfac91f9f" />
 
-![用户登入](D:\ssm课设制作\实验一\用户登入.png)
+
