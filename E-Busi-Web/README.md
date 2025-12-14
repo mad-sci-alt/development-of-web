@@ -10,7 +10,7 @@
 
 ​		 Lombok, 
 
-​		Bootstrap 5 (前端UI)的
+​		Bootstrap 5 (前端UI)
 
 #### 项目快速部署指南
 
@@ -30,5 +30,4 @@
 
 用户首页
 <img width="2557" height="1304" alt="用户登入" src="https://github.com/user-attachments/assets/5a1b7674-24ff-4512-873f-8dbcfac91f9f" />
-
 
