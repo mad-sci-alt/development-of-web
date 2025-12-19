@@ -11,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
@@ -29,6 +30,12 @@ public class IndexController {
         List<Goods> goodsList = goodsService.findGoods(goodsname);
         model.addAttribute("goodsList", goodsList);
         return "index";
+    }
+
+    @GetMapping(value = "/", produces = "application/json")
+    @ResponseBody
+    public List<Goods> indexJson(@RequestParam(required = false) String goodsname) {
+        return goodsService.findGoods(goodsname);
     }
 
     @GetMapping("/login")
