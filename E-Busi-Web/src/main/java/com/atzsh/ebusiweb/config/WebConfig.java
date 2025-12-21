@@ -23,11 +23,11 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         // Admin Interceptor
         registry.addInterceptor(new AdminLoginInterceptor())
-                .addPathPatterns("/admin/**")
-                .excludePathPatterns("/admin/login", "/admin/logout");
+                .addPathPatterns("/admin/**", "/api/admin/**")
+                .excludePathPatterns("/admin/login", "/admin/logout", "/api/admin/login", "/api/admin/logout");
 
         // User Interceptor
         registry.addInterceptor(new UserLoginInterceptor())
-                .addPathPatterns("/cart/**", "/order/**");
+                .addPathPatterns("/cart/**", "/order/**", "/api/cart/**", "/api/order/**");
     }
 }

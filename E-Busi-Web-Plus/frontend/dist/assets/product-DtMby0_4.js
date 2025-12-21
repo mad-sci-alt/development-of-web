@@ -1,0 +1,1 @@
+import{a as r}from"./index-CAwSITmh.js";const s=(t={})=>r.get("/products",{params:t}),u=t=>r.get(`/products/${t}`),c=t=>r.post("/products",t),d=(t,e)=>r.put(`/products/${t}`,e),a=t=>r.delete(`/products/${t}`);export{u as a,c,a as d,s as g,d as u};

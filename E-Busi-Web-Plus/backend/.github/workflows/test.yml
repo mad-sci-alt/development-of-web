@@ -1,0 +1,16 @@
+name: "Test"
+on:
+  push:
+    branches:
+      - "main"
+  pull_requests:
+    branches:
+      - "main"
+    types:
+      - "opened"
+      - "edited"
+      - "deleted"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: "java"
