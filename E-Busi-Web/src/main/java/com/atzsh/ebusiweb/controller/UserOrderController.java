@@ -8,34 +8,39 @@ import com.atzsh.ebusiweb.entity.User;
 import com.atzsh.ebusiweb.service.OrderService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-@Controller
-@RequestMapping("/order")
+@RestController
+@RequestMapping("/api/order")
 public class UserOrderController {
 
     @Autowired
     private OrderService orderService;
 
+    // ????
     @PostMapping("/checkout")
-    public String checkout(HttpSession session, Model model) {
+    public ResponseEntity<Map<String, Object>> checkout(HttpSession session) {
+        Map<String, Object> response = new HashMap<>();
         User user = (User) session.getAttribute("user");
         if (user == null) {
-            return "redirect:/login";
+            response.put("success", false);
+            response.put("message", "???");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
         
         Cart cart = (Cart) session.getAttribute("cart");
         if (cart == null || cart.getItems().isEmpty()) {
-            return "redirect:/cart";
+            response.put("success", false);
+            response.put("message", "?????");
+            return ResponseEntity.badRequest().body(response);
         }
         
         // Create Order
@@ -56,102 +61,58 @@ public class UserOrderController {
         
         try {
             orderService.createOrder(order);
+            // Clear Cart
+            cart.clear();
+            
+            response.put("success", true);
+            response.put("message", "??????");
+            response.put("order", order);
+            return ResponseEntity.ok(response);
         } catch (RuntimeException e) {
-            model.addAttribute("msg", e.getMessage());
-            return "error";
+            response.put("success", false);
+            response.put("message", e.getMessage());
+            return ResponseEntity.badRequest().body(response);
         }
-        
-        // Clear Cart
-        cart.clear();
-        
-        return "redirect:/order/myOrders";
     }
 
-    @PostMapping(value = "/checkout", produces = "application/json")
-    @ResponseBody
-    public Object checkoutJson(HttpSession session) {
-        User user = (User) session.getAttribute("user");
-        if (user == null) {
-            return java.util.Map.of("error", "未登录");
-        }
-        Cart cart = (Cart) session.getAttribute("cart");
-        if (cart == null || cart.getItems().isEmpty()) {
-            return java.util.Map.of("error", "购物车为空");
-        }
-        Orders order = new Orders();
-        order.setUserId(user.getId());
-        order.setTotalAmount(cart.getTotalAmount());
-        order.setStatus(1);
-        List<OrderItem> orderItems = new ArrayList<>();
-        for (CartItem cartItem : cart.getItems().values()) {
-            OrderItem orderItem = new OrderItem();
-            orderItem.setGoodsId(cartItem.getGoods().getId());
-            orderItem.setQuantity(cartItem.getQuantity());
-            orderItem.setPrice(cartItem.getGoods().getPrice());
-            orderItems.add(orderItem);
-        }
-        order.setOrderItems(orderItems);
-        try {
-            orderService.createOrder(order);
-        } catch (RuntimeException e) {
-            return java.util.Map.of("error", e.getMessage());
-        }
-        cart.clear();
-        return order;
-    }
-
+    // ????????
     @GetMapping("/myOrders")
-    public String myOrders(HttpSession session, Model model) {
+    public ResponseEntity<Map<String, Object>> myOrders(HttpSession session) {
+        Map<String, Object> response = new HashMap<>();
         User user = (User) session.getAttribute("user");
         if (user == null) {
-            return "redirect:/login";
+            response.put("success", false);
+            response.put("message", "???");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
         
         List<Orders> orders = orderService.findAllOrders(user.getId());
-        model.addAttribute("orders", orders);
-        return "myOrders";
-    }
-
-    @GetMapping(value = "/myOrders", produces = "application/json")
-    @ResponseBody
-    public List<Orders> myOrdersJson(HttpSession session) {
-        User user = (User) session.getAttribute("user");
-        if (user == null) {
-            return java.util.Collections.emptyList();
-        }
-        List<Orders> orders = orderService.findAllOrders(user.getId());
-        return orders;
+        response.put("success", true);
+        response.put("orders", orders);
+        return ResponseEntity.ok(response);
     }
     
+    // ??????
     @GetMapping("/detail/{id}")
-    public String orderDetail(@PathVariable Integer id, HttpSession session, Model model) {
+    public ResponseEntity<Map<String, Object>> orderDetail(@PathVariable Integer id, HttpSession session) {
+        Map<String, Object> response = new HashMap<>();
         User user = (User) session.getAttribute("user");
         if (user == null) {
-            return "redirect:/login";
+            response.put("success", false);
+            response.put("message", "???");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
         
         Orders order = orderService.findById(id);
         // Security check: ensure order belongs to user
         if (order != null && order.getUserId().equals(user.getId())) {
-            model.addAttribute("order", order);
-            return "orderDetail";
+            response.put("success", true);
+            response.put("order", order);
+            return ResponseEntity.ok(response);
         } else {
-            return "redirect:/order/myOrders";
-        }
-    }
-
-    @GetMapping(value = "/detail/{id}", produces = "application/json")
-    @ResponseBody
-    public Object orderDetailJson(@PathVariable Integer id, HttpSession session) {
-        User user = (User) session.getAttribute("user");
-        if (user == null) {
-            return java.util.Map.of("error", "未登录");
-        }
-        Orders order = orderService.findById(id);
-        if (order != null && order.getUserId().equals(user.getId())) {
-            return order;
-        } else {
-            return java.util.Map.of("error", "无权访问");
+            response.put("success", false);
+            response.put("message", "????");
+            return ResponseEntity.badRequest().body(response);
         }
     }
 }

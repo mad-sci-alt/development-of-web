@@ -4,82 +4,105 @@ import com.atzsh.ebusiweb.entity.Goods;
 import com.atzsh.ebusiweb.entity.GoodsType;
 import com.atzsh.ebusiweb.service.GoodsService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-@Controller
-@RequestMapping("/admin")
+@RestController
+@RequestMapping("/api/admin")
 public class AdminGoodsController {
 
     @Autowired
     private GoodsService goodsService;
 
     // Goods Management
-    @GetMapping("/selectGoods")
-    public String selectGoods(Model model, @RequestParam(required = false) String goodsname) {
+    @GetMapping("/goods")
+    public ResponseEntity<List<Goods>> getGoods(@RequestParam(required = false) String goodsname) {
         List<Goods> goodsList = goodsService.findGoods(goodsname);
-        model.addAttribute("goodsList", goodsList);
-        return "admin/selectGoods";
+        return ResponseEntity.ok(goodsList);
     }
 
-    @GetMapping("/addGoods")
-    public String addGoodsPage(Model model) {
-        model.addAttribute("types", goodsService.findAllTypes());
-        model.addAttribute("goods", new Goods());
-        return "admin/addGoods";
-    }
-    
-    @GetMapping("/editGoods/{id}")
-    public String editGoodsPage(@PathVariable Integer id, Model model) {
-        model.addAttribute("types", goodsService.findAllTypes());
-        model.addAttribute("goods", goodsService.findById(id));
-        return "admin/addGoods";
+    @GetMapping("/goods/{id}")
+    public ResponseEntity<Goods> getGoodsById(@PathVariable Integer id) {
+        Goods goods = goodsService.findById(id);
+        return goods != null ? ResponseEntity.ok(goods) : ResponseEntity.notFound().build();
     }
 
-    @PostMapping("/saveGoods")
-    public String saveGoods(Goods goods) {
-        goodsService.saveGoods(goods);
-        return "redirect:/admin/selectGoods";
+    @PostMapping("/goods")
+    public ResponseEntity<Map<String, Object>> saveGoods(@RequestBody Goods goods) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            goodsService.saveGoods(goods);
+            response.put("success", true);
+            response.put("message", "Goods saved successfully");
+            response.put("goods", goods);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Failed to save goods: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
     }
 
-    @GetMapping("/deleteGoods/{id}")
-    public String deleteGoods(@PathVariable Integer id) {
-        goodsService.deleteGoods(id);
-        return "redirect:/admin/selectGoods";
+    @DeleteMapping("/goods/{id}")
+    public ResponseEntity<Map<String, Object>> deleteGoods(@PathVariable Integer id) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            goodsService.deleteGoods(id);
+            response.put("success", true);
+            response.put("message", "Goods deleted successfully");
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Failed to delete goods: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
     }
 
     // Goods Type Management
-    @GetMapping("/selectGoodsType")
-    public String selectGoodsType(Model model) {
+    @GetMapping("/goodsTypes")
+    public ResponseEntity<List<GoodsType>> getGoodsTypes() {
         List<GoodsType> typeList = goodsService.findAllTypes();
-        model.addAttribute("typeList", typeList);
-        return "admin/selectGoodsType";
+        return ResponseEntity.ok(typeList);
     }
 
-    @GetMapping("/addGoodsType")
-    public String addGoodsTypePage(Model model) {
-        model.addAttribute("goodsType", new GoodsType());
-        return "admin/addGoodsType";
-    }
-    
-    @GetMapping("/editGoodsType/{id}")
-    public String editGoodsTypePage(@PathVariable Integer id, Model model) {
-        model.addAttribute("goodsType", goodsService.findTypeById(id));
-        return "admin/addGoodsType";
+    @GetMapping("/goodsTypes/{id}")
+    public ResponseEntity<GoodsType> getGoodsTypeById(@PathVariable Integer id) {
+        GoodsType goodsType = goodsService.findTypeById(id);
+        return goodsType != null ? ResponseEntity.ok(goodsType) : ResponseEntity.notFound().build();
     }
 
-    @PostMapping("/saveGoodsType")
-    public String saveGoodsType(GoodsType goodsType) {
-        goodsService.saveType(goodsType);
-        return "redirect:/admin/selectGoodsType";
+    @PostMapping("/goodsTypes")
+    public ResponseEntity<Map<String, Object>> saveGoodsType(@RequestBody GoodsType goodsType) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            goodsService.saveType(goodsType);
+            response.put("success", true);
+            response.put("message", "Goods type saved successfully");
+            response.put("goodsType", goodsType);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Failed to save goods type: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
     }
 
-    @GetMapping("/deleteGoodsType/{id}")
-    public String deleteGoodsType(@PathVariable Integer id) {
-        goodsService.deleteType(id);
-        return "redirect:/admin/selectGoodsType";
+    @DeleteMapping("/goodsTypes/{id}")
+    public ResponseEntity<Map<String, Object>> deleteGoodsType(@PathVariable Integer id) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            goodsService.deleteType(id);
+            response.put("success", true);
+            response.put("message", "Goods type deleted successfully");
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Failed to delete goods type: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
     }
 }

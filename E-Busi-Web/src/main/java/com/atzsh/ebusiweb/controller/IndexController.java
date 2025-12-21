@@ -6,17 +6,20 @@ import com.atzsh.ebusiweb.service.GoodsService;
 import com.atzsh.ebusiweb.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-@Controller
+@RestController
+@RequestMapping("/api")
 public class IndexController {
 
     @Autowired
@@ -25,55 +28,59 @@ public class IndexController {
     @Autowired
     private UserService userService;
 
-    @GetMapping("/")
-    public String index(Model model, @RequestParam(required = false) String goodsname) {
+    // 获取商品列表API
+    @GetMapping("/goods")
+    public ResponseEntity<List<Goods>> getGoods(@RequestParam(required = false) String goodsname) {
         List<Goods> goodsList = goodsService.findGoods(goodsname);
-        model.addAttribute("goodsList", goodsList);
-        return "index";
+        return ResponseEntity.ok(goodsList);
     }
 
-    @GetMapping(value = "/", produces = "application/json")
-    @ResponseBody
-    public List<Goods> indexJson(@RequestParam(required = false) String goodsname) {
-        return goodsService.findGoods(goodsname);
-    }
-
-    @GetMapping("/login")
-    public String loginPage() {
-        return "login";
-    }
-
+    // 用户登录API
     @PostMapping("/login")
-    public String login(@RequestParam String username, @RequestParam String password, HttpSession session, Model model) {
+    public ResponseEntity<Map<String, Object>> login(@RequestParam String username, @RequestParam String password, HttpSession session) {
+        Map<String, Object> response = new HashMap<>();
         User user = userService.login(username, password);
         if (user != null) {
             session.setAttribute("user", user);
-            return "redirect:/";
+            response.put("success", true);
+            response.put("message", "Login successful");
+            response.put("user", user);
+            return ResponseEntity.ok(response);
         } else {
-            model.addAttribute("msg", "Invalid username or password");
-            return "login";
+            response.put("success", false);
+            response.put("message", "Invalid username or password");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
     }
 
-    @GetMapping("/register")
-    public String registerPage() {
-        return "register";
-    }
-
+    // 用户注册API
     @PostMapping("/register")
-    public String register(User user, Model model, RedirectAttributes redirectAttributes) {
+    public ResponseEntity<Map<String, Object>> register(@RequestParam String username, @RequestParam String password, @RequestParam String email, @RequestParam String phone) {
+        Map<String, Object> response = new HashMap<>();
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(password);
+        user.setEmail(email);
+        user.setPhone(phone);
+        
         if (userService.register(user)) {
-            redirectAttributes.addFlashAttribute("success", "Registration successful! Please login.");
-            return "redirect:/login";
+            response.put("success", true);
+            response.put("message", "Registration successful! Please login.");
+            return ResponseEntity.ok(response);
         } else {
-            model.addAttribute("msg", "Username already exists.");
-            return "register";
+            response.put("success", false);
+            response.put("message", "Username already exists.");
+            return ResponseEntity.badRequest().body(response);
         }
     }
 
-    @GetMapping("/logout")
-    public String logout(HttpSession session) {
+    // 用户登出API
+    @PostMapping("/logout")
+    public ResponseEntity<Map<String, Object>> logout(HttpSession session) {
         session.invalidate();
-        return "redirect:/";
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", true);
+        response.put("message", "Logout successful");
+        return ResponseEntity.ok(response);
     }
 }
