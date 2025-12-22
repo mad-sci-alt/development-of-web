@@ -1,1 +1,0 @@
-import{a as t}from"./index-CAwSITmh.js";const r=()=>t.get("/admin/low-stock-products"),e=()=>t.get("/admin/stock-threshold"),c=o=>t.put("/admin/stock-threshold",{threshold:o});export{e as a,r as g,c as s};
