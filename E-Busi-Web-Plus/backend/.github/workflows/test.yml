@@ -11,7 +11,7 @@ on:
       - "edited"
       - "deleted"
 jobs:
-  test:
+  job1:
     runs-on: windows-latest
     steps:
       - cd backend
