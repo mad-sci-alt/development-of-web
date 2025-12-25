@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.personmis.mapper.ProbationMapper">
+
+    <resultMap id="BaseResultMap" type="com.personmis.entity.Probation">
+        <id column="id" property="id"/>
+        <result column="employee_id" property="employeeId"/>
+        <result column="start_date" property="startDate"/>
+        <result column="end_date" property="endDate"/>
+        <result column="result" property="result"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="employee_name" property="employeeName"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT p.id, p.employee_id, p.start_date, p.end_date, p.result, p.remark,
+               p.create_time, p.update_time, e.name as employee_name
+        FROM sys_probation p
+        LEFT JOIN sys_employee e ON p.employee_id = e.id
+        ORDER BY p.id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT p.id, p.employee_id, p.start_date, p.end_date, p.result, p.remark,
+               p.create_time, p.update_time, e.name as employee_name
+        FROM sys_probation p
+        LEFT JOIN sys_employee e ON p.employee_id = e.id
+        WHERE p.id = #{id}
+    </select>
+
+    <select id="selectByEmployeeId" resultMap="BaseResultMap">
+        SELECT p.id, p.employee_id, p.start_date, p.end_date, p.result, p.remark,
+               p.create_time, p.update_time, e.name as employee_name
+        FROM sys_probation p
+        LEFT JOIN sys_employee e ON p.employee_id = e.id
+        WHERE p.employee_id = #{employeeId}
+        ORDER BY p.start_date DESC
+    </select>
+
+    <select id="selectLatestByEmployeeId" resultMap="BaseResultMap">
+        SELECT p.id, p.employee_id, p.start_date, p.end_date, p.result, p.remark,
+               p.create_time, p.update_time, e.name as employee_name
+        FROM sys_probation p
+        LEFT JOIN sys_employee e ON p.employee_id = e.id
+        WHERE p.employee_id = #{employeeId}
+        ORDER BY p.start_date DESC
+        LIMIT 1
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_probation (employee_id, start_date, end_date, result, remark)
+        VALUES (#{employeeId}, #{startDate}, #{endDate}, #{result}, #{remark})
+    </insert>
+
+    <update id="update">
+        UPDATE sys_probation
+        SET start_date = #{startDate},
+            end_date = #{endDate},
+            result = #{result},
+            remark = #{remark},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_probation WHERE id = #{id}
+    </delete>
+
+</mapper>
+

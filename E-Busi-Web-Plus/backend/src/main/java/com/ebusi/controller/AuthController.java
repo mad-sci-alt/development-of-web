@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/auth")
@@ -21,7 +22,7 @@ public class AuthController {
     private JwtUtil jwtUtil;
 
     @Autowired
-    StringRedisTemplate stringRedisTemplate;
+    StringRedisTemplate redisTemplate;
 
     @PostMapping("/login")
     public Map<String, Object> login(@RequestBody Map<String, String> params) {
@@ -71,6 +72,13 @@ public class AuthController {
 
             /// 嵌入redis存放token白名单信息
             redisKey = "user:login:" + user.getId();
+
+            // value存 token，方便后续比对（防止多端登录互踢，或者允许共存，看业务策略）
+            // 这里演示简单的存储，TimeUnit 建议和 JWT 保持一致
+            // java.util.concurrent.TimeUnit🌟🌟
+            redisTemplate.opsForValue().set(redisKey, token, 30, TimeUnit.MINUTES);
+
+            System.out.println(">>> Token 已通过架构增强模式存入 Redis");
 
             Map<String, Object> userMap = new HashMap<>();
             userMap.put("id", user.getId());

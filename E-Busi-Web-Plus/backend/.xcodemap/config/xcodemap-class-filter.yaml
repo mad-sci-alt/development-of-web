@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 autoDeleteData: false
 autoDetectedPackages:
 - com.ebusi
@@ -14,10 +15,20 @@ funcDisplayConfig:
   skipNonProjectPackages: false
   skipPrivateMethods: false
   skipSetters: false
+=======
+autoDeleteData: null
+autoDetectedPackages:
+- com.ebusi
+autoKeepDataNum: null
+enableAutoDetect: true
+entryDisplayConfig: null
+funcDisplayConfig: null
+>>>>>>> 79eae7a3135ac037230513394263e2fee095336c
 ignoreSameClassCall: null
 ignoreSamePackageCall: null
 includedPackagePrefixes: null
 includedParentClasses: null
+<<<<<<< HEAD
 maxColSize: 32
 maxNumFirst: 12
 maxNumFirstImportant: 1024
@@ -31,3 +42,17 @@ recordMode: manual
 sourceDisplayConfig:
   color: blue
 startOnDebug: false
+=======
+maxColSize: null
+maxNumFirst: null
+maxNumFirstImportant: null
+maxNumHash: null
+maxNumHashImportant: null
+maxObjectDepth: null
+maxStrSize: null
+name: xcodemap-filter
+openMainWindow: null
+recordMode: null
+sourceDisplayConfig: null
+startOnDebug: null
+>>>>>>> 79eae7a3135ac037230513394263e2fee095336c

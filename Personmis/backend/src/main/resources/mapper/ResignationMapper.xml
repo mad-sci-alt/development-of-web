@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.personmis.mapper.ResignationMapper">
+
+    <resultMap id="BaseResultMap" type="com.personmis.entity.Resignation">
+        <id column="id" property="id"/>
+        <result column="employee_id" property="employeeId"/>
+        <result column="reason" property="reason"/>
+        <result column="resign_date" property="resignDate"/>
+        <result column="create_time" property="createTime"/>
+        <result column="employee_name" property="employeeName"/>
+        <result column="dept_name" property="deptName"/>
+        <result column="position_name" property="positionName"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT r.id, r.employee_id, r.reason, r.resign_date, r.create_time,
+               e.name as employee_name,
+               d.name as dept_name,
+               p.name as position_name
+        FROM sys_resignation r
+        LEFT JOIN sys_employee e ON r.employee_id = e.id
+        LEFT JOIN sys_department d ON e.dept_id = d.id
+        LEFT JOIN sys_position p ON e.position_id = p.id
+        ORDER BY r.resign_date DESC, r.id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT r.id, r.employee_id, r.reason, r.resign_date, r.create_time,
+               e.name as employee_name,
+               d.name as dept_name,
+               p.name as position_name
+        FROM sys_resignation r
+        LEFT JOIN sys_employee e ON r.employee_id = e.id
+        LEFT JOIN sys_department d ON e.dept_id = d.id
+        LEFT JOIN sys_position p ON e.position_id = p.id
+        WHERE r.id = #{id}
+    </select>
+
+    <select id="selectByDateRange" resultMap="BaseResultMap">
+        SELECT r.id, r.employee_id, r.reason, r.resign_date, r.create_time,
+               e.name as employee_name,
+               d.name as dept_name,
+               p.name as position_name
+        FROM sys_resignation r
+        LEFT JOIN sys_employee e ON r.employee_id = e.id
+        LEFT JOIN sys_department d ON e.dept_id = d.id
+        LEFT JOIN sys_position p ON e.position_id = p.id
+        WHERE r.resign_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY r.resign_date DESC
+    </select>
+
+    <select id="selectByEmployeeId" resultMap="BaseResultMap">
+        SELECT r.id, r.employee_id, r.reason, r.resign_date, r.create_time,
+               e.name as employee_name,
+               d.name as dept_name,
+               p.name as position_name
+        FROM sys_resignation r
+        LEFT JOIN sys_employee e ON r.employee_id = e.id
+        LEFT JOIN sys_department d ON e.dept_id = d.id
+        LEFT JOIN sys_position p ON e.position_id = p.id
+        WHERE r.employee_id = #{employeeId}
+        LIMIT 1
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_resignation (employee_id, reason, resign_date)
+        VALUES (#{employeeId}, #{reason}, #{resignDate})
+    </insert>
+
+</mapper>
+

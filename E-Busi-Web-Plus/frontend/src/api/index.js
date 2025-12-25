@@ -2,8 +2,11 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import store from '../store'
 
+// 从环境变量获取API基础地址，开发环境使用代理，生产环境使用完整URL
+const baseURL = import.meta.env.VITE_API_BASE_URL || '/api'
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: baseURL,
   timeout: 10000
 })
 

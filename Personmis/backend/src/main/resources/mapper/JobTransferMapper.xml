@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.personmis.mapper.JobTransferMapper">
+
+    <resultMap id="BaseResultMap" type="com.personmis.entity.JobTransfer">
+        <id column="id" property="id"/>
+        <result column="employee_id" property="employeeId"/>
+        <result column="old_dept" property="oldDept"/>
+        <result column="new_dept" property="newDept"/>
+        <result column="old_pos" property="oldPos"/>
+        <result column="new_pos" property="newPos"/>
+        <result column="transfer_date" property="transferDate"/>
+        <result column="reason" property="reason"/>
+        <result column="create_time" property="createTime"/>
+        <result column="employee_name" property="employeeName"/>
+        <result column="old_dept_name" property="oldDeptName"/>
+        <result column="new_dept_name" property="newDeptName"/>
+        <result column="old_pos_name" property="oldPosName"/>
+        <result column="new_pos_name" property="newPosName"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT jt.id, jt.employee_id, jt.old_dept, jt.new_dept, jt.old_pos, jt.new_pos,
+               jt.transfer_date, jt.reason, jt.create_time,
+               e.name as employee_name,
+               d1.name as old_dept_name, d2.name as new_dept_name,
+               p1.name as old_pos_name, p2.name as new_pos_name
+        FROM sys_job_transfer jt
+        LEFT JOIN sys_employee e ON jt.employee_id = e.id
+        LEFT JOIN sys_department d1 ON jt.old_dept = d1.id
+        LEFT JOIN sys_department d2 ON jt.new_dept = d2.id
+        LEFT JOIN sys_position p1 ON jt.old_pos = p1.id
+        LEFT JOIN sys_position p2 ON jt.new_pos = p2.id
+        ORDER BY jt.transfer_date DESC, jt.id DESC
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT jt.id, jt.employee_id, jt.old_dept, jt.new_dept, jt.old_pos, jt.new_pos,
+               jt.transfer_date, jt.reason, jt.create_time,
+               e.name as employee_name,
+               d1.name as old_dept_name, d2.name as new_dept_name,
+               p1.name as old_pos_name, p2.name as new_pos_name
+        FROM sys_job_transfer jt
+        LEFT JOIN sys_employee e ON jt.employee_id = e.id
+        LEFT JOIN sys_department d1 ON jt.old_dept = d1.id
+        LEFT JOIN sys_department d2 ON jt.new_dept = d2.id
+        LEFT JOIN sys_position p1 ON jt.old_pos = p1.id
+        LEFT JOIN sys_position p2 ON jt.new_pos = p2.id
+        WHERE jt.id = #{id}
+    </select>
+
+    <select id="selectByEmployeeId" resultMap="BaseResultMap">
+        SELECT jt.id, jt.employee_id, jt.old_dept, jt.new_dept, jt.old_pos, jt.new_pos,
+               jt.transfer_date, jt.reason, jt.create_time,
+               e.name as employee_name,
+               d1.name as old_dept_name, d2.name as new_dept_name,
+               p1.name as old_pos_name, p2.name as new_pos_name
+        FROM sys_job_transfer jt
+        LEFT JOIN sys_employee e ON jt.employee_id = e.id
+        LEFT JOIN sys_department d1 ON jt.old_dept = d1.id
+        LEFT JOIN sys_department d2 ON jt.new_dept = d2.id
+        LEFT JOIN sys_position p1 ON jt.old_pos = p1.id
+        LEFT JOIN sys_position p2 ON jt.new_pos = p2.id
+        WHERE jt.employee_id = #{employeeId}
+        ORDER BY jt.transfer_date DESC
+    </select>
+
+    <select id="selectByDateRange" resultMap="BaseResultMap">
+        SELECT jt.id, jt.employee_id, jt.old_dept, jt.new_dept, jt.old_pos, jt.new_pos,
+               jt.transfer_date, jt.reason, jt.create_time,
+               e.name as employee_name,
+               d1.name as old_dept_name, d2.name as new_dept_name,
+               p1.name as old_pos_name, p2.name as new_pos_name
+        FROM sys_job_transfer jt
+        LEFT JOIN sys_employee e ON jt.employee_id = e.id
+        LEFT JOIN sys_department d1 ON jt.old_dept = d1.id
+        LEFT JOIN sys_department d2 ON jt.new_dept = d2.id
+        LEFT JOIN sys_position p1 ON jt.old_pos = p1.id
+        LEFT JOIN sys_position p2 ON jt.new_pos = p2.id
+        WHERE jt.transfer_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY jt.transfer_date DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_job_transfer (employee_id, old_dept, new_dept, old_pos, new_pos, transfer_date, reason)
+        VALUES (#{employeeId}, #{oldDept}, #{newDept}, #{oldPos}, #{newPos}, #{transferDate}, #{reason})
+    </insert>
+
+</mapper>
+
